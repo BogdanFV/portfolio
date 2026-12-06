@@ -1,7 +1,8 @@
+import publicAsset from './publicAsset';
 import { readEffectsEnabled, readSoundEnabled } from './uiPrefs';
 
-const HOVER_SRC = '/trax/click1.wav';
-const PRESS_SRC = '/trax/click2.wav';
+const HOVER_SRC = publicAsset('/trax/click1.wav');
+const PRESS_SRC = publicAsset('/trax/click2.wav');
 
 const HOVER_THROTTLE_MS = 160;
 

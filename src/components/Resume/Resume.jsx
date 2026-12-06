@@ -7,6 +7,7 @@ import {
   setEffectsEnabled,
   setSoundEnabled,
 } from '../../utils/uiPrefs';
+import publicAsset from '../../utils/publicAsset';
 import { playPressSound, syncUiEffectsEnabled, syncUiSoundEnabled, uiSoundProps } from '../../utils/uiSound';
 import FeedbackModal from '../FeedbackModal/FeedbackModal';
 import ProjectSlider from '../ProjectSlider/ProjectSlider';
@@ -129,7 +130,7 @@ const Resume = () => {
           </div>
           <div className="intro__aside">
             <div className="avatar">
-              <img src="/profile-pic.jpg" alt={resume.name} width={160} height={160} />
+              <img src={publicAsset('/profile-pic.jpg')} alt={resume.name} width={160} height={160} />
             </div>
             {theme === 'nfsu2' && resume.feedback ? (
               <button

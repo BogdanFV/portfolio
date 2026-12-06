@@ -1,3 +1,5 @@
+import publicAsset from '../utils/publicAsset';
+
 const traxTracks = [
   {
     id: 'riders',
@@ -10,7 +12,7 @@ const traxTracks = [
       ru: 'Эксклюзив Need for Speed Underground 2',
       en: 'Need for Speed Underground 2 Exclusive',
     },
-    src: '/trax/riders-on-the-storm.mp3',
+    src: publicAsset('/trax/riders-on-the-storm.mp3'),
   },
   {
     id: 'lax',
@@ -23,7 +25,7 @@ const traxTracks = [
       ru: 'Саундтрек Need for Speed Underground 2',
       en: 'Need for Speed Underground 2',
     },
-    src: '/trax/lax.mp3',
+    src: publicAsset('/trax/lax.mp3'),
   },
   {
     id: 'celebration',
@@ -36,7 +38,7 @@ const traxTracks = [
       ru: 'Саундтрек Need for Speed Underground 2',
       en: 'Need for Speed Underground 2',
     },
-    src: '/trax/celebration.mp3',
+    src: publicAsset('/trax/celebration.mp3'),
   },
 ];
 

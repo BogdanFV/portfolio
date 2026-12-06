@@ -1,4 +1,5 @@
 import { useEffect, useId } from 'react';
+import publicAsset from '../../utils/publicAsset';
 import { playPressSound, uiSoundProps } from '../../utils/uiSound';
 import './FeedbackModal.scss';
 
@@ -58,7 +59,7 @@ const FeedbackModal = ({ open, labels, onClose }) => {
           <div className="feedback-modal__carrier">
             <img
               className="feedback-modal__mark"
-              src="/feedback-mark.png"
+              src={publicAsset('/feedback-mark.png')}
               alt=""
               aria-hidden="true"
               width={28}

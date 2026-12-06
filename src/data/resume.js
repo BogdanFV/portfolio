@@ -1,3 +1,5 @@
+import publicAsset from '../utils/publicAsset';
+
 const resumes = {
   ru: {
     pageTitle: 'Фарсиев Богдан — Frontend разработчик',
@@ -61,8 +63,8 @@ const resumes = {
         href: 'https://lk.fa.ru/elk',
         icon: 'cabinet',
         screens: [
-          { src: '/projects/elk/home.png', alt: 'ЕЛК — главная личного кабинета' },
-          { src: '/projects/elk/admin.png', alt: 'FinPay — счета и администрирование' },
+          { src: publicAsset('/projects/elk/home.png'), alt: 'ЕЛК — главная личного кабинета' },
+          { src: publicAsset('/projects/elk/admin.png'), alt: 'FinPay — счета и администрирование' },
         ],
       },
       {
@@ -72,8 +74,8 @@ const resumes = {
         href: 'https://lmarket.digitalleague.ru',
         icon: 'shop',
         screens: [
-          { src: '/projects/liga-market/home.png', alt: 'ЛигаМаркет — главная' },
-          { src: '/projects/liga-market/categories.png', alt: 'ЛигаМаркет — категории витрины' },
+          { src: publicAsset('/projects/liga-market/home.png'), alt: 'ЛигаМаркет — главная' },
+          { src: publicAsset('/projects/liga-market/categories.png'), alt: 'ЛигаМаркет — категории витрины' },
         ],
       },
       {
@@ -83,8 +85,8 @@ const resumes = {
         href: 'https://366.ru/',
         icon: 'rx',
         screens: [
-          { src: '/projects/pharmacy/366.png', alt: '366.ru — главная витрина' },
-          { src: '/projects/pharmacy/gorzdrav.png', alt: 'Горздрав — главная витрина' },
+          { src: publicAsset('/projects/pharmacy/366.png'), alt: '366.ru — главная витрина' },
+          { src: publicAsset('/projects/pharmacy/gorzdrav.png'), alt: 'Горздрав — главная витрина' },
         ],
       },
       {
@@ -94,7 +96,7 @@ const resumes = {
         href: 'https://github.com/taskany-inc/issues',
         icon: 'tasks',
         screens: [
-          { src: '/projects/taskany/goals.png', alt: 'Taskany — список целей' },
+          { src: publicAsset('/projects/taskany/goals.png'), alt: 'Taskany — список целей' },
         ],
       },
     ],
@@ -346,8 +348,8 @@ const resumes = {
         href: 'https://lk.fa.ru/elk',
         icon: 'cabinet',
         screens: [
-          { src: '/projects/elk/home.png', alt: 'ELK — personal account home' },
-          { src: '/projects/elk/admin.png', alt: 'FinPay — invoices and administration' },
+          { src: publicAsset('/projects/elk/home.png'), alt: 'ELK — personal account home' },
+          { src: publicAsset('/projects/elk/admin.png'), alt: 'FinPay — invoices and administration' },
         ],
       },
       {
@@ -357,8 +359,8 @@ const resumes = {
         href: 'https://lmarket.digitalleague.ru',
         icon: 'shop',
         screens: [
-          { src: '/projects/liga-market/home.png', alt: 'LigaMarket — home' },
-          { src: '/projects/liga-market/categories.png', alt: 'LigaMarket — storefront categories' },
+          { src: publicAsset('/projects/liga-market/home.png'), alt: 'LigaMarket — home' },
+          { src: publicAsset('/projects/liga-market/categories.png'), alt: 'LigaMarket — storefront categories' },
         ],
       },
       {
@@ -368,8 +370,8 @@ const resumes = {
         href: 'https://366.ru/',
         icon: 'rx',
         screens: [
-          { src: '/projects/pharmacy/366.png', alt: '366.ru — storefront home' },
-          { src: '/projects/pharmacy/gorzdrav.png', alt: 'Gorzdrav — storefront home' },
+          { src: publicAsset('/projects/pharmacy/366.png'), alt: '366.ru — storefront home' },
+          { src: publicAsset('/projects/pharmacy/gorzdrav.png'), alt: 'Gorzdrav — storefront home' },
         ],
       },
       {
@@ -379,7 +381,7 @@ const resumes = {
         href: 'https://github.com/taskany-inc/issues',
         icon: 'tasks',
         screens: [
-          { src: '/projects/taskany/goals.png', alt: 'Taskany — goals list' },
+          { src: publicAsset('/projects/taskany/goals.png'), alt: 'Taskany — goals list' },
         ],
       },
     ],

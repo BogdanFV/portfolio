@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import publicAsset from '../../utils/publicAsset';
 import { playHoverSound, playPressSound, uiSoundProps } from '../../utils/uiSound';
 import './ProjectSlider.scss';
 
@@ -21,15 +22,15 @@ const ICONS = {
 };
 
 const LOGO_SRC = {
-  cabinet: '/projects/finpay-logo.png',
-  shop: '/projects/ligamarket-logo.png',
-  tasks: '/projects/sberdevices-logo.png',
+  cabinet: publicAsset('/projects/finpay-logo.png'),
+  shop: publicAsset('/projects/ligamarket-logo.png'),
+  tasks: publicAsset('/projects/sberdevices-logo.png'),
 };
 
 const SQUARE_LOGOS = new Set(['shop', 'tasks']);
 
 const LOGO_SET = {
-  rx: ['/projects/366-logo.png', '/projects/gorzdrav-logo.png'],
+  rx: [publicAsset('/projects/366-logo.png'), publicAsset('/projects/gorzdrav-logo.png')],
 };
 
 const ProjectLogos = ({ icon }) => {
