@@ -7,7 +7,8 @@ import {
   setEffectsEnabled,
   setSoundEnabled,
 } from '../../utils/uiPrefs';
-import { syncUiEffectsEnabled, syncUiSoundEnabled, uiSoundProps } from '../../utils/uiSound';
+import { playPressSound, syncUiEffectsEnabled, syncUiSoundEnabled, uiSoundProps } from '../../utils/uiSound';
+import FeedbackModal from '../FeedbackModal/FeedbackModal';
 import ProjectSlider from '../ProjectSlider/ProjectSlider';
 import TraxPlayer from '../TraxPlayer/TraxPlayer';
 import './Resume.scss';
@@ -30,6 +31,8 @@ const Resume = () => {
   const [theme, setTheme] = useState(readTheme);
   const [soundOn, setSoundOn] = useState(readSoundEnabled);
   const [effectsOn, setEffectsOn] = useState(readEffectsEnabled);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [feedbackSeen, setFeedbackSeen] = useState(false);
   const resume = resumes[lang];
 
   useEffect(() => {
@@ -112,11 +115,7 @@ const Resume = () => {
           <div className="intro__text">
             <h1 className="name">{resume.name}</h1>
             <p className="headline">{resume.title}</p>
-            <p className="facts">
-              {resume.location}
-              <span aria-hidden="true"> · </span>
-              {resume.availability}
-            </p>
+            <p className="facts">{resume.availability}</p>
             <p className="summary">{resume.summary}</p>
             <ul className="contacts">
               {resume.contacts.map((contact) => (
@@ -132,14 +131,31 @@ const Resume = () => {
             <div className="avatar">
               <img src="/profile-pic.jpg" alt={resume.name} width={160} height={160} />
             </div>
-            <a
-              className="download-resume"
-              href={resume.resumeFile}
-              download="Bogdan-Farsiev-Resume.pdf"
-              {...(theme === 'nfsu2' ? uiSoundProps : {})}
-            >
-              {resume.downloadResume}
-            </a>
+            {theme === 'nfsu2' && resume.feedback ? (
+              <button
+                type="button"
+                className={`avatar-mail${feedbackSeen ? '' : ' is-pending'}`}
+                aria-label={resume.feedback.open}
+                onClick={() => {
+                  playPressSound();
+                  setFeedbackSeen(true);
+                  setFeedbackOpen(true);
+                }}
+                {...uiSoundProps}
+              >
+                {feedbackSeen ? (
+                  <svg viewBox="0 0 28 20" aria-hidden="true">
+                    <path d="M2.5 7.5 14 1.3 25.5 7.5V18H2.5Z" />
+                    <path d="M2.8 8.2 9.2 12.5h9.6l6.4-4.3" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 28 20" aria-hidden="true">
+                    <rect x="1.25" y="3.1" width="25.5" height="13.8" rx="1.1" />
+                    <path d="M1.7 4.05 14 11.35 26.3 4.05" />
+                  </svg>
+                )}
+              </button>
+            ) : null}
           </div>
         </div>
       </header>
@@ -172,15 +188,11 @@ const Resume = () => {
                 </div>
               </div>
               <div>
-                <p className="job__place">
-                  {job.place}
-                  {job.site ? (
-                    <>
-                      <span aria-hidden="true"> · </span>
-                      <a href={job.site.href}>{job.site.label}</a>
-                    </>
-                  ) : null}
-                </p>
+                {job.site ? (
+                  <p className="job__place">
+                    <a href={job.site.href}>{job.site.label}</a>
+                  </p>
+                ) : null}
 
                 {job.phases.map((phase) => (
                   <div className="phase" key={phase.years}>
@@ -262,9 +274,6 @@ const Resume = () => {
               </div>
             ))}
           </dl>
-          <p className="updated">
-            {resume.updatedLabel} {resume.updated}
-          </p>
         </section>
       </main>
 
@@ -272,6 +281,14 @@ const Resume = () => {
         <footer className="site-disclaimer">
           <p>{resume.disclaimer}</p>
         </footer>
+      ) : null}
+
+      {theme === 'nfsu2' && resume.feedback ? (
+        <FeedbackModal
+          open={feedbackOpen}
+          labels={resume.feedback}
+          onClose={() => setFeedbackOpen(false)}
+        />
       ) : null}
     </div>
   );

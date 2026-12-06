@@ -388,6 +388,8 @@
 /* ——— NFSU2 / Underground 2 Revived ——— */
 [data-theme='nfsu2'] {
   .page {
+    position: relative;
+    z-index: 1;
     padding-top: 2.5rem;
     padding-bottom: 12.5rem;
   }
@@ -468,18 +470,77 @@
     gap: 1.25rem 1.75rem;
     margin: 0 0 1.25rem;
     padding: 1.15rem 1.2rem 1.25rem;
-    border: 1px solid var(--panel-border);
+    border: 0;
     border-radius: var(--radius-panel);
     background: var(--bg-panel);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    box-shadow:
+      0 10px 30px rgba(0, 0, 0, 0.35),
+      0 18px 30px rgba(255, 42, 24, 0.19);
   }
 
   .avatar {
     border: 1px solid rgba(176, 206, 124, 0.55);
     border-radius: 0.45rem;
-    box-shadow:
-      0 0 0 1px rgba(0, 0, 0, 0.5),
-      0 0 22px rgba(176, 206, 124, 0.28);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+  }
+
+  .avatar-mail {
+    display: grid;
+    place-items: center;
+    width: calc(3.5rem - 5px);
+    height: 2.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: #ff8a2b;
+    box-shadow: none;
+    cursor: pointer;
+    transition: color 0.18s ease;
+
+    svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    &.is-pending {
+      color: #0e9c0e;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: #ff9d4a;
+      outline: none;
+    }
+
+    &.is-pending:hover,
+    &.is-pending:focus-visible {
+      color: #18c218;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .avatar-mail.is-pending {
+      animation: avatar-mail-blink 1s steps(1, end) infinite;
+    }
+  }
+
+  @keyframes avatar-mail-blink {
+    0%,
+    49% {
+      opacity: 1;
+    }
+
+    50%,
+    100% {
+      opacity: 0;
+    }
   }
 
   .download-resume {
@@ -545,10 +606,12 @@
   .section {
     margin-top: 0.85rem;
     padding: 1.1rem 1.2rem 1.25rem;
-    border: 1px solid var(--panel-border);
+    border: 0;
     border-radius: var(--radius-panel);
     background: var(--bg-panel);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+    box-shadow:
+      0 10px 28px rgba(0, 0, 0, 0.3),
+      0 18px 30px rgba(255, 42, 24, 0.19);
   }
 
   .section h2 {
@@ -763,6 +826,11 @@
     height: 6.5rem;
   }
 
+  [data-theme='nfsu2'] .avatar-mail {
+    width: calc(3.1rem - 5px);
+    height: 2.2rem;
+  }
+
   .download-resume {
     max-width: 6.5rem;
     font-size: 0.72rem;
@@ -790,9 +858,11 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html[data-effects='on'][data-theme='nfsu2'] .avatar,
-  html:not([data-effects])[data-theme='nfsu2'] .avatar {
-    animation: ug2-glow 2.8s ease-in-out infinite alternate;
+  html[data-effects='on'][data-theme='nfsu2'] .intro,
+  html[data-effects='on'][data-theme='nfsu2'] .section,
+  html:not([data-effects])[data-theme='nfsu2'] .intro,
+  html:not([data-effects])[data-theme='nfsu2'] .section {
+    animation: ug2-underglow 6.5s ease-in-out infinite;
   }
 
   html[data-effects='on'][data-theme='nfsu2'] .meter__fill,
@@ -807,22 +877,36 @@ html[data-effects='off'][data-theme='nfsu2'] {
     box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5) !important;
   }
 
+  .avatar-mail.is-pending {
+    animation: none !important;
+  }
+
   .meter__fill {
     animation: none !important;
   }
 }
 
-@keyframes ug2-glow {
-  from {
+@keyframes ug2-underglow {
+  0%,
+  100% {
     box-shadow:
-      0 0 0 1px rgba(0, 0, 0, 0.5),
-      0 0 14px rgba(176, 206, 124, 0.2);
+      0 10px 28px rgba(0, 0, 0, 0.34),
+      0 16px 24px rgba(255, 38, 18, 0.16),
+      0 24px 48px rgba(210, 16, 8, 0.08);
   }
 
-  to {
+  45% {
     box-shadow:
-      0 0 0 1px rgba(0, 0, 0, 0.5),
-      0 0 26px rgba(176, 206, 124, 0.4);
+      0 10px 30px rgba(0, 0, 0, 0.3),
+      0 20px 38px rgba(255, 48, 22, 0.51),
+      0 30px 72px rgba(210, 16, 8, 0.29);
+  }
+
+  58% {
+    box-shadow:
+      0 10px 30px rgba(0, 0, 0, 0.3),
+      0 20px 34px rgba(255, 42, 20, 0.4),
+      0 28px 62px rgba(210, 16, 8, 0.21);
   }
 }
 
@@ -862,5 +946,9 @@ html[data-effects='off'][data-theme='nfsu2'] {
     width: 7rem;
     height: 7rem;
     animation: none;
+  }
+
+  .avatar-mail {
+    display: none !important;
   }
 }

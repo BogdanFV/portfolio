@@ -209,7 +209,7 @@
 }
 
 .trax.is-open .trax__dock {
-  max-height: 5rem;
+  max-height: 6.5rem;
   margin-top: 0.55rem;
   opacity: 1;
   pointer-events: auto;
@@ -282,6 +282,7 @@
 .trax__controls {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.45rem;
 
   button {
@@ -307,6 +308,103 @@
   button:hover {
     border-color: var(--trax-accent);
   }
+}
+
+.trax__volume {
+  display: grid;
+  grid-template-columns: 1.15rem minmax(4.5rem, 1fr) 1.7rem;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 1 1 8rem;
+  min-width: 8rem;
+  margin: 0;
+  padding: 0.2rem 0.55rem 0.2rem 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  cursor: pointer;
+}
+
+.trax__volume-icon {
+  display: grid;
+  place-items: center;
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+    fill: currentColor;
+  }
+}
+
+.trax__volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 0.45rem;
+  margin: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5);
+  outline: none;
+  cursor: pointer;
+
+  &::-webkit-slider-runnable-track {
+    height: 0.45rem;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      var(--trax-accent) 0%,
+      var(--trax-accent) var(--trax-volume, 70%),
+      rgba(0, 0, 0, 0.5) var(--trax-volume, 70%)
+    );
+  }
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 0.72rem;
+    height: 0.72rem;
+    margin-top: -0.14rem;
+    border: 1.5px solid #111;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+  }
+
+  &::-moz-range-track {
+    height: 0.45rem;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  &::-moz-range-progress {
+    height: 0.45rem;
+    border-radius: 999px;
+    background: var(--trax-accent);
+  }
+
+  &::-moz-range-thumb {
+    width: 0.72rem;
+    height: 0.72rem;
+    border: 1.5px solid #111;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+  }
+}
+
+.trax__volume-value {
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 720px) {

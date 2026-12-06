@@ -50,6 +50,7 @@ try {
   await page.goto(url, { waitUntil: 'networkidle' });
   await page.evaluate(() => {
     localStorage.setItem('resume-lang', 'ru');
+    localStorage.setItem('resume-theme', 'clean');
   });
   await page.reload({ waitUntil: 'networkidle' });
   await page.emulateMedia({ media: 'print' });

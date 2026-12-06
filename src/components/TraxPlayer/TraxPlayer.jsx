@@ -4,6 +4,8 @@ import './TraxPlayer.scss';
 
 const COLLAPSE_DELAY_MS = 1000;
 const TRACK_REVEAL_MS = 2200;
+const VOLUME_KEY = 'resume-trax-volume';
+const DEFAULT_VOLUME = 0.7;
 
 const formatTime = (seconds) => {
   if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
@@ -11,6 +13,12 @@ const formatTime = (seconds) => {
   const mins = Math.floor(total / 60);
   const secs = String(total % 60).padStart(2, '0');
   return `${mins}:${secs}`;
+};
+
+const readVolume = () => {
+  const saved = Number.parseFloat(localStorage.getItem(VOLUME_KEY) ?? '');
+  if (!Number.isFinite(saved)) return DEFAULT_VOLUME;
+  return Math.min(1, Math.max(0, saved));
 };
 
 const TraxPlayer = ({ labels, lang = 'ru', soundEnabled = true }) => {
@@ -28,6 +36,7 @@ const TraxPlayer = ({ labels, lang = 'ru', soundEnabled = true }) => {
   const [progress, setProgress] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [volume, setVolume] = useState(readVolume);
   const [toast, setToast] = useState('');
   const toastTimerRef = useRef(null);
   const locale = lang === 'en' ? 'en' : 'ru';
@@ -66,12 +75,13 @@ const TraxPlayer = ({ labels, lang = 'ru', soundEnabled = true }) => {
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
+    audio.volume = volume;
     audio.muted = !soundEnabled;
     if (!soundEnabled && !audio.paused) {
       audio.pause();
       setPlaying(false);
     }
-  }, [soundEnabled]);
+  }, [soundEnabled, volume]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -245,6 +255,15 @@ const TraxPlayer = ({ labels, lang = 'ru', soundEnabled = true }) => {
     setProgress(ratio * 100);
   };
 
+  const changeVolume = (event) => {
+    const next = Math.min(1, Math.max(0, Number(event.target.value) / 100));
+    setVolume(next);
+    localStorage.setItem(VOLUME_KEY, String(next));
+    if (audioRef.current) {
+      audioRef.current.volume = next;
+    }
+  };
+
   return (
     <section
       className={`trax${open ? ' is-open' : ''}`}
@@ -365,6 +384,37 @@ const TraxPlayer = ({ labels, lang = 'ru', soundEnabled = true }) => {
               <path d="M15.8 6H18v12h-2.2zm-1.2 6L6 5.8v12.4z" />
             </svg>
           </button>
+
+          <label
+            className="trax__volume"
+            style={{ '--trax-volume': `${Math.round(volume * 100)}%` }}
+          >
+            <span className="trax__volume-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                {volume === 0 ? (
+                  <path d="M4 9.5v5h3.2L12 19V5L7.2 9.5H4zm11.1 1.1 1.4-1.4 1.4 1.4 1.4-1.4 1.4 1.4-1.4 1.4 1.4 1.4-1.4 1.4-1.4-1.4-1.4 1.4-1.4-1.4 1.4-1.4z" />
+                ) : volume < 0.45 ? (
+                  <path d="M4 9.5v5h3.2L12 19V5L7.2 9.5H4zm9.2 1.2a2.4 2.4 0 0 1 0 2.6l-1.2-.9a1 1 0 0 0 0-.8z" />
+                ) : (
+                  <path d="M4 9.5v5h3.2L12 19V5L7.2 9.5H4zm9.2.4a3.4 3.4 0 0 1 0 4.2l-1.15-.95a2 2 0 0 0 0-2.3zm2.35-2.2a6.2 6.2 0 0 1 0 8.6l-1.15-.95a4.7 4.7 0 0 0 0-6.7z" />
+                )}
+              </svg>
+            </span>
+            <input
+              type="range"
+              className="trax__volume-slider"
+              min="0"
+              max="100"
+              step="1"
+              value={Math.round(volume * 100)}
+              aria-label={labels.volume}
+              onInput={changeVolume}
+              onChange={changeVolume}
+            />
+            <span className="trax__volume-value" aria-hidden="true">
+              {Math.round(volume * 100)}
+            </span>
+          </label>
         </div>
       </div>
     </section>

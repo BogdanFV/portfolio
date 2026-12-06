@@ -1,0 +1,10 @@
+<svg width="378" height="120" viewBox="0 0 378 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g transform="scale(3.2)">
+    <path d="M20.3975 35.6265H29.191C30.2005 32.0362 30.9402 24.3301 32.0081 12.6832C30.6983 16.3291 27.6837 20.4172 27.6837 20.4172C27.6837 20.4172 24.861 31.0211 20.3975 35.6265Z" fill="#506FB5"/>
+    <path d="M34.7367 0.182678C34.7395 2.31292 33.8245 7.77202 33.0542 9.64641L31.5107 35.6265H34.7895L34.7367 0.182678Z" fill="#DD4B42"/>
+    <path d="M1 35.4624C9.81298 34.2249 18.6871 30.4816 25.153 23.3345C24.4633 25.8819 20.7089 32.3699 17.0769 35.4624H1Z" fill="white" stroke="#ABADB0" stroke-width="0.2781"/>
+  </g>
+  <text x="126" y="58" fill="#233E76" font-family="Georgia, serif" font-size="25" font-weight="700">ФИНАНСОВЫЙ</text>
+  <text x="126" y="88" fill="#233E76" font-family="Georgia, serif" font-size="25" font-weight="700">УНИВЕРСИТЕТ</text>
+  <text x="127" y="108" fill="#8E9193" font-family="Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="1">ПРИ ПРАВИТЕЛЬСТВЕ РФ</text>
+</svg>

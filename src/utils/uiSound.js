@@ -3,10 +3,13 @@ import { readEffectsEnabled, readSoundEnabled } from './uiPrefs';
 const HOVER_SRC = '/trax/click1.wav';
 const PRESS_SRC = '/trax/click2.wav';
 
+const HOVER_THROTTLE_MS = 160;
+
 let hoverAudio;
 let pressAudio;
 let soundEnabled = typeof window !== 'undefined' ? readSoundEnabled() : true;
 let effectsEnabled = typeof window !== 'undefined' ? readEffectsEnabled() : true;
+let lastHoverAt = 0;
 
 const getHover = () => {
   if (!hoverAudio) {
@@ -65,7 +68,13 @@ const play = (audio) => {
   }
 };
 
-export const playHoverSound = () => play(getHover());
+export const playHoverSound = () => {
+  const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  if (now - lastHoverAt < HOVER_THROTTLE_MS) return;
+  lastHoverAt = now;
+  play(getHover());
+};
+
 export const playPressSound = () => play(getPress());
 
 export const uiSoundProps = {
