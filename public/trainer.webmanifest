@@ -1,0 +1,25 @@
+{
+  "name": "Прокачка — фронтенд",
+  "short_name": "Прокачка",
+  "description": "Рецепты по цвету сложности для фронтенд-навыков.",
+  "start_url": "./trainer/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#110e0b",
+  "theme_color": "#110e0b",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "trainer-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "trainer-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
