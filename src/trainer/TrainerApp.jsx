@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { PROFESSIONS } from './data';
 import { INTERVIEW_SECTIONS, INTERVIEW_SOURCE } from './interviewTrack';
 import { COLOR_LABEL, GAIN, RANKS, colorFor, craftResult, gradeTest, isLocked, rankByIndex } from './skill';
+import { isMuted, playCue, setMuted } from './sound';
 import { clearProgress, loadProgress, saveProgress } from './storage';
 import { TESTS } from './tests';
 import './trainer.css';
@@ -52,6 +53,7 @@ export default function TrainerApp() {
   const [flash, setFlash] = useState(null);
   const [picks, setPicks] = useState({});
   const [misses, setMisses] = useState([]);
+  const [muted, setMutedState] = useState(isMuted);
 
   useEffect(() => {
     saveProgress(state);
@@ -88,6 +90,7 @@ export default function TrainerApp() {
   function turnIn(quest, current) {
     const currentProgress = state.professions[current.id];
     if (state.done[quest.id]) {
+      playCue('deny');
       setFlash({ tone: 'done', text: 'Этот рецепт уже сдан.' });
       return;
     }
@@ -97,6 +100,7 @@ export default function TrainerApp() {
       quest,
     });
     if (result.reason === 'cap') {
+      playCue('deny');
       setFlash({
         tone: 'cap',
         text: `${current.name} упёрся в ранг «${result.capName}». Сначала открой следующий ранг у тренера.`,
@@ -124,6 +128,7 @@ export default function TrainerApp() {
       done: { ...prev.done, [quest.id]: { gain: result.gain } },
       log: [entry, ...prev.log].slice(0, 30),
     }));
+    playCue(result.gain > 0 ? 'pass' : 'grey');
     if (result.gain > 0) {
       setFlash({
         tone: 'up',
@@ -153,6 +158,7 @@ export default function TrainerApp() {
         t: Date.now(),
       }, ...prev.log].slice(0, 30),
     }));
+    playCue('rank');
     setFlash({ tone: 'up', text: `Тренер открыл ранг «${nextRank.name}». Потолок теперь ${nextRank.max}.` });
   }
 
@@ -189,16 +195,19 @@ export default function TrainerApp() {
     if (!selected) return;
     const { profession: current, quest } = selected;
     if (isLocked(progress.skill, quest)) {
+      playCue('deny');
       setFlash({ tone: 'cap', text: `${quest.name} откроется с навыка ${quest.learnAt}.` });
       return;
     }
     const questions = TESTS[quest.id] || [];
     if (questions.some((_, index) => picks[index] === undefined)) {
+      playCue('deny');
       setFlash({ tone: 'cap', text: 'Ответь на все вопросы.' });
       return;
     }
     const graded = gradeTest(questions, picks);
     if (!graded.passed) {
+      playCue('fail');
       setMisses(graded.wrong);
       setFlash({
         tone: 'grey',
@@ -243,6 +252,17 @@ export default function TrainerApp() {
         </div>
         <div className="top-actions">
           {installEvent && <button className="gold" onClick={install}>Поставить на экран</button>}
+          <button
+            className="ghost"
+            onClick={() => {
+              const next = !muted;
+              setMuted(next);
+              setMutedState(next);
+              if (!next) playCue('pass');
+            }}
+          >
+            {muted ? 'Звук выкл' : 'Звук вкл'}
+          </button>
           <button className="ghost" onClick={undo} disabled={!state.log.length}>Отменить последнюю</button>
         </div>
       </header>
